@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Return to The Divine Collective</title>
+<style>
+  body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:#123b2a;color:#fcf7e9;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+  main{max-width:420px;text-align:center}
+  .check{width:72px;height:72px;border-radius:50%;background:#d3a743;color:#123b2a;font-size:38px;line-height:72px;margin:0 auto 20px}
+  h1{font-size:26px;margin:0 0 10px}
+  p{opacity:.85;line-height:1.5;margin:0 0 26px}
+  a{display:inline-block;background:#d3a743;color:#123b2a;font-weight:700;text-decoration:none;padding:15px 30px;border-radius:999px}
+</style></head><body><main>
+  <div class="check" id="mark">✓</div>
+  <h1 id="title">Payment received</h1>
+  <p id="body">Your Practitioner Pro subscription is being activated. Return to the app to see it switch on.</p>
+  <a id="open" href="#">Return to The Divine Collective</a>
+</main>
+<script>
+(function(){
+  var params = new URLSearchParams(location.search || "");
+  var cancelled = params.get("status") === "cancelled";
+  var deepLink = "divinecollective://pro-return?status=" + (cancelled ? "cancelled" : "success");
+  document.getElementById("open").href = deepLink;
+  if (cancelled) {
+    document.getElementById("mark").textContent = "×";
+    document.getElementById("title").textContent = "Checkout cancelled";
+    document.getElementById("body").textContent = "No charge was made. You can return to the app and try again anytime.";
+    document.title = "Checkout cancelled — The Divine Collective";
+  } else {
+    document.title = "Payment received — The Divine Collective";
+  }
+  setTimeout(function(){ location.href = deepLink; }, 600);
+})();
+</script>
+</body></html>

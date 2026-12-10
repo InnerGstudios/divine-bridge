@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Reset your password — The Divine Collective</title>
+<style>
+  body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:#123b2a;color:#fcf7e9;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+  main{max-width:420px;text-align:center}
+  .mark{width:72px;height:72px;border-radius:50%;background:#d3a743;color:#123b2a;font-size:34px;line-height:72px;margin:0 auto 20px}
+  h1{font-size:26px;margin:0 0 10px}
+  p{opacity:.85;line-height:1.5;margin:0 0 26px}
+  a{display:inline-block;background:#d3a743;color:#123b2a;font-weight:700;text-decoration:none;padding:15px 30px;border-radius:999px}
+  .small{font-size:13px;opacity:.65;margin-top:18px}
+</style></head><body><main>
+  <div class="mark" id="mark">✓</div>
+  <h1 id="title">Almost there</h1>
+  <p id="body">Tap the button to open The Divine Collective and set your new password.</p>
+  <a id="open" href="#">Continue in The Divine Collective</a>
+  <p class="small" id="hint">If the app does not open, make sure The Divine Collective is installed on this device, then tap the button again.</p>
+</main>
+<script>
+(function(){
+  var search = location.search || "";
+  var hash = location.hash || "";
+  var params = new URLSearchParams(search);
+  var frag = new URLSearchParams(hash.replace(/^#/, ""));
+  var err = params.get("error_description") || frag.get("error_description") || params.get("error") || frag.get("error");
+  var deepLink = "divinecollective://reset-password" + search + hash;
+  var link = document.getElementById("open");
+  link.href = deepLink;
+  if (err) {
+    document.getElementById("mark").textContent = "!";
+    document.getElementById("title").textContent = "This reset link has expired";
+    document.getElementById("body").textContent = "Reset links work once and expire soon after they are sent. Open the app and request a new reset email from Forgot password.";
+    link.textContent = "Open The Divine Collective";
+  } else {
+    setTimeout(function(){ location.href = deepLink; }, 600);
+  }
+})();
+</script>
+</body></html>
