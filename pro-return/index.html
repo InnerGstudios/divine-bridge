@@ -30,7 +30,7 @@
   } else {
     document.title = "Payment received — The Divine Collective";
   }
-  setTimeout(function(){ location.href = deepLink; }, 600);
+  // Fix 61 (Dec 9, 2026): tap-only navigation — Safari blocks auto scheme redirects with "address is invalid"; the button is the one navigation.
 })();
 </script>
 </body></html>
